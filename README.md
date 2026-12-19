@@ -38,10 +38,19 @@ On touch screens (for example the browser version on a tablet):
 - [Making Games in Go for Absolute Beginners](https://threedots.tech/post/making-games-in-go/)
 
 ### Font
-- [Press Start 2P Font](https://fonts.google.com/specimen/Press+Start+2P)
+- [Press Start 2P Font](https://fonts.google.com/specimen/Press+Start+2P),
+  copyright 2012 The Press Start 2P Project Authors, is licensed under the
+  [SIL Open Font License 1.1](assets/OFL-1.1.txt).
 
 ### Sounds
 - Sound effects and music are taken from [Warhorst/pacman](https://github.com/Warhorst/pacman) (see its README for the original sources).
+
+## License
+
+The project's source code is licensed under the
+[GNU General Public License, version 3 only](LICENSE) (GPL-3.0-only).
+Third-party assets and reference materials may have different rights and
+licenses; verify those rights before redistribution.
 
 ## Build from source
 

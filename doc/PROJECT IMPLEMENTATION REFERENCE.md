@@ -12,12 +12,14 @@ Pacman is a Go application built with Ebitengine v2, run natively on the desktop
 |-- go.mod
 |-- go.sum
 |-- README.md
+|-- LICENSE
 |-- install-linux.sh
 |-- debian/
 |   |-- changelog
 |   |-- clean
 |   |-- control
 |   |-- copyright
+|   |-- pacman-arcade.docs
 |   |-- rules
 |   `-- source/format
 |-- packaging/
@@ -43,6 +45,7 @@ Pacman is a Go application built with Ebitengine v2, run natively on the desktop
 |   |-- icon_32.png
 |   |-- icon_64.png
 |   |-- icon_128.png
+|   |-- OFL-1.1.txt
 |   |-- PressStart2P-Regular.ttf
 |   `-- sounds/
 |       |-- start.ogg
@@ -101,8 +104,9 @@ Pacman is a Go application built with Ebitengine v2, run natively on the desktop
 - `main.go` is the executable entry point. It calculates the initial window dimensions from the game's logical dimensions and scale, sets the title and window icons, constructs the game, restores the high score, and starts Ebitengine's event loop. It supplies the game's save callback and saves again after the event loop returns, including normal window closure and run errors. Asset initialization and run errors are fatal; persistence errors are logged without preventing play or normal exit.
 - `go.mod` declares module `pacman-arcade`, the Go toolchain version and Ebitengine v2; the audio packages pull in Ebitengine's `oto` output library and the `oggvorbis` decoder as indirect dependencies. `go.sum` records dependency checksums.
 - `README.md` contains the link to the published browser build, controls, build-from-source and run instructions, and asset attributions (font and sound sources).
+- `LICENSE` contains GPL version 3, which licenses the project's source code as GPL-3.0-only. The bundled Press Start 2P font is separately licensed under the SIL Open Font License 1.1, reproduced in `assets/OFL-1.1.txt`; other third-party assets and reference materials have separate rights.
 - `install-linux.sh` builds a native Linux executable and installs it at `~/.local/bin/pacman-arcade` for the current user. `pacman-arcade.desktop` and hicolor icons named `pacman-arcade.png` go under `$XDG_DATA_HOME` (or `~/.local/share`). It requires Go and Ebitengine's native build dependencies; it does not install system packages or remove older local installations.
-- `debian/` provides the `pacman-arcade` debhelper native binary package built with `debuild -us -uc -b`; its version is in `debian/changelog` and its output is in the parent directory. It uses an independently installed Go toolchain and module dependencies, runs no display-dependent tests, and rejects cross-builds. It installs `/usr/games/pacman-arcade`, `packaging/pacman-arcade.desktop` under `/usr/share/applications`, and the four hicolor `pacman-arcade.png` icons. `dh_shlibdeps` supplies linked dependencies alongside the declared dynamically loaded libraries. The user-local desktop entry from `install-linux.sh` takes precedence if both are present; package removal does not remove per-user high scores. The project does not specify a source license, so distribution rights need verification.
+- `debian/` provides the `pacman-arcade` debhelper native binary package built with `debuild -us -uc -b`; its version is in `debian/changelog` and its output is in the parent directory. It uses an independently installed Go toolchain and module dependencies, runs no display-dependent tests, and rejects cross-builds. It installs `/usr/games/pacman-arcade`, `packaging/pacman-arcade.desktop` under `/usr/share/applications`, the four hicolor `pacman-arcade.png` icons, and the font license under `/usr/share/doc/pacman-arcade`. `dh_shlibdeps` supplies linked dependencies alongside the declared dynamically loaded libraries. The user-local desktop entry from `install-linux.sh` takes precedence if both are present; package removal does not remove per-user high scores. The project's source code is GPL-3.0-only; third-party materials have separate rights that require verification.
 
 ### `web/` and `.github/workflows/`
 
