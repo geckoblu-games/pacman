@@ -1,0 +1,15 @@
+Source: pacman-arcade
+Section: games
+Priority: optional
+Maintainer: Alessio Piccoli <alepic@geckoblu.net>
+Build-Depends: debhelper-compat (= 13), gcc, libc6-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/geckoblu-games/pacman
+Rules-Requires-Root: no
+
+Package: pacman-arcade
+Architecture: any
+Depends: ${misc:Depends}, ${shlibs:Depends}, libasound2, libgl1, libx11-6,
+ libxcursor1, libxi6, libxinerama1, libxrandr2
+Description: Pac-Man arcade game
+ A desktop recreation of Pac-Man built with Go and Ebitengine.

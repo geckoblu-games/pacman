@@ -1,0 +1,5 @@
+pacman-arcade (0.1) noble; urgency=medium
+
+  * A recreation of the arcade game Pac-Man written in Go.
+
+ -- Alessio Piccoli <alepic@geckoblu.net>  Sat, 19 Dec 2026 09:05:23 +0100

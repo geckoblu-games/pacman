@@ -119,5 +119,5 @@ debuild -us -uc -b
 The package is created in the parent directory. Install it with:
 
 ```sh
-sudo apt install ../pacman-arcade_0+local4_$(dpkg --print-architecture).deb
+sudo apt install ../pacman-arcade_0.1_$(dpkg --print-architecture).deb
 ```

@@ -1,0 +1,28 @@
+#!/usr/bin/make -f
+
+export PATH := $(PATH):/usr/local/go/bin
+include /usr/share/dpkg/architecture.mk
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+
+override_dh_auto_build:
+	test "$(DEB_BUILD_ARCH)" = "$(DEB_HOST_ARCH)"
+	mkdir -p debian/build
+	CGO_ENABLED=1 GOOS=linux GOARCH=$$(go env GOHOSTARCH) go build -trimpath -ldflags="-s -w" -o debian/build/pacman-arcade .
+
+override_dh_auto_test:
+
+# Go's compressed DWARF sections are not supported by dwz.
+override_dh_dwz:
+
+override_dh_auto_install:
+	install -D -m 755 debian/build/pacman-arcade debian/pacman-arcade/usr/games/pacman-arcade
+	install -D -m 644 packaging/pacman-arcade.desktop debian/pacman-arcade/usr/share/applications/pacman-arcade.desktop
+	for size in 16 32 64 128; do \
+		install -D -m 644 assets/icon_$$size.png debian/pacman-arcade/usr/share/icons/hicolor/$${size}x$${size}/apps/pacman-arcade.png; \
+	done
+
+override_dh_auto_clean:

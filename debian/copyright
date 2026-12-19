@@ -1,0 +1,14 @@
+Upstream-Name: Pac-Man
+Source: https://github.com/geckoblu-games/pacman
+
+The project's source code is licensed under the GNU General Public License,
+version 3 only (GPL-3.0-only). Copyright 2026 the Pac-Man project contributors.
+On Debian systems, the license text is available at
+/usr/share/common-licenses/GPL-3.
+
+The bundled Press Start 2P font is copyright 2012 The Press Start 2P Project
+Authors, with Reserved Font Name "Press Start 2P". It is licensed under the
+SIL Open Font License, version 1.1; see OFL-1.1.txt.gz in this directory.
+
+The sound effects and other third-party materials have separate sources and
+rights. See the project README and verify their redistribution terms.
