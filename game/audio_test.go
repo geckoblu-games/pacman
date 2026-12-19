@@ -3,7 +3,7 @@ package game
 import (
 	"testing"
 
-	"pacman/assets"
+	"pacman-arcade/assets"
 )
 
 // TestSelectBackgroundLoop checks the loop chosen for each situation: silence outside

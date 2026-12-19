@@ -32,36 +32,36 @@ trap 'rm -rf -- "$temp_dir"' EXIT
 
 host_arch=$(go env GOHOSTARCH)
 echo "Building Pac-Man..."
-(cd "$project_dir" && GOOS=linux GOARCH="$host_arch" go build -o "$temp_dir/pacman" .)
+(cd "$project_dir" && GOOS=linux GOARCH="$host_arch" go build -o "$temp_dir/pacman-arcade" .)
 
 bin_dir=$HOME/.local/bin
 desktop_dir=$data_home/applications
-executable=$bin_dir/pacman
+executable=$bin_dir/pacman-arcade
 
 # Use a shell with a positional argument so desktop launchers can handle '%' in
 # the executable path; the path itself is never interpreted as shell code.
 # Exec values have both desktop-entry string escaping and command-line quoting.
 exec_path=$(printf '%s' "$executable" | sed 's/\\/\\\\\\\\/g; s/"/\\\\"/g; s/\$/\\\\$/g; s/`/\\\\`/g; s/%/%%/g')
-cat > "$temp_dir/geckoblu-pacman.desktop" <<EOF
+cat > "$temp_dir/pacman-arcade.desktop" <<EOF
 [Desktop Entry]
 Type=Application
 Name=Pac-Man
 Comment=Play Pac-Man
 EOF
-printf '%s%s%s\n' 'Exec=sh -c "exec \\"\\$1\\"" sh "' "$exec_path" '"' >> "$temp_dir/geckoblu-pacman.desktop"
-cat >> "$temp_dir/geckoblu-pacman.desktop" <<EOF
-Icon=geckoblu-pacman
+printf '%s%s%s\n' 'Exec=sh -c "exec \\"\\$1\\"" sh "' "$exec_path" '"' >> "$temp_dir/pacman-arcade.desktop"
+cat >> "$temp_dir/pacman-arcade.desktop" <<EOF
+Icon=pacman-arcade
 Terminal=false
 Categories=Game;ArcadeGame;
 EOF
 
 install -d "$bin_dir" "$desktop_dir"
-install -m 755 "$temp_dir/pacman" "$executable"
+install -m 755 "$temp_dir/pacman-arcade" "$executable"
 for size in 16 32 64 128; do
     icon_dir=$data_home/icons/hicolor/${size}x${size}/apps
     install -d "$icon_dir"
-    install -m 644 "$project_dir/assets/icon_$size.png" "$icon_dir/geckoblu-pacman.png"
+    install -m 644 "$project_dir/assets/icon_$size.png" "$icon_dir/pacman-arcade.png"
 done
-install -m 644 "$temp_dir/geckoblu-pacman.desktop" "$desktop_dir/geckoblu-pacman.desktop"
+install -m 644 "$temp_dir/pacman-arcade.desktop" "$desktop_dir/pacman-arcade.desktop"
 
 echo "Pac-Man installed. Launch it from your desktop application menu."

@@ -13,6 +13,15 @@ Pacman is a Go application built with Ebitengine v2, run natively on the desktop
 |-- go.sum
 |-- README.md
 |-- install-linux.sh
+|-- debian/
+|   |-- changelog
+|   |-- clean
+|   |-- control
+|   |-- copyright
+|   |-- rules
+|   `-- source/format
+|-- packaging/
+|   `-- pacman-arcade.desktop
 |-- .github/
 |   |-- workflows/
 |   |   `-- pages.yml
@@ -90,9 +99,10 @@ Pacman is a Go application built with Ebitengine v2, run natively on the desktop
 ### Root files
 
 - `main.go` is the executable entry point. It calculates the initial window dimensions from the game's logical dimensions and scale, sets the title and window icons, constructs the game, restores the high score, and starts Ebitengine's event loop. It supplies the game's save callback and saves again after the event loop returns, including normal window closure and run errors. Asset initialization and run errors are fatal; persistence errors are logged without preventing play or normal exit.
-- `go.mod` declares module `pacman`, the Go toolchain version and Ebitengine v2; the audio packages pull in Ebitengine's `oto` output library and the `oggvorbis` decoder as indirect dependencies. `go.sum` records dependency checksums.
+- `go.mod` declares module `pacman-arcade`, the Go toolchain version and Ebitengine v2; the audio packages pull in Ebitengine's `oto` output library and the `oggvorbis` decoder as indirect dependencies. `go.sum` records dependency checksums.
 - `README.md` contains the link to the published browser build, controls, build-from-source and run instructions, and asset attributions (font and sound sources).
-- `install-linux.sh` builds a native Linux executable and installs it at `~/.local/bin/pacman` for the current user. The desktop entry and hicolor icons go under `$XDG_DATA_HOME` (or `~/.local/share`). It requires Go and Ebitengine's native build dependencies; it does not install system packages.
+- `install-linux.sh` builds a native Linux executable and installs it at `~/.local/bin/pacman-arcade` for the current user. `pacman-arcade.desktop` and hicolor icons named `pacman-arcade.png` go under `$XDG_DATA_HOME` (or `~/.local/share`). It requires Go and Ebitengine's native build dependencies; it does not install system packages or remove older local installations.
+- `debian/` provides the `pacman-arcade` debhelper native binary package built with `debuild -us -uc -b`; its version is in `debian/changelog` and its output is in the parent directory. It uses an independently installed Go toolchain and module dependencies, runs no display-dependent tests, and rejects cross-builds. It installs `/usr/games/pacman-arcade`, `packaging/pacman-arcade.desktop` under `/usr/share/applications`, and the four hicolor `pacman-arcade.png` icons. `dh_shlibdeps` supplies linked dependencies alongside the declared dynamically loaded libraries. The user-local desktop entry from `install-linux.sh` takes precedence if both are present; package removal does not remove per-user high scores. The project does not specify a source license, so distribution rights need verification.
 
 ### `web/` and `.github/workflows/`
 
@@ -259,7 +269,7 @@ go run .
 go build .
 ```
 
-`go build .` produces `pacman` (or `pacman.exe` on Windows) in the repository root, named after the module; both names are ignored by Git.
+`go build .` produces `pacman-arcade` (or `pacman-arcade.exe` on Windows) in the repository root, named after the module; both names are ignored by Git.
 
 The state tests cover new-match initialization, session record retention, life loss and game over, pause toggling and freezing, collectible idempotence, level completion and progression, the opening and later intro durations, the recorded sound cues and their draining, and rejected operations outside active play. They also compare all 21 parameter rows directly with the local dossier and verify parameter loading through progression, new-match reset, and the 21+ fallback without mutating the shared table. Attract tests cover the reveal timeline, energizer flashing, entrance positions, the leftward chase and reversal at the decoy, the ordered captures with doubling scores and frozen 45-tick pauses, the presentation's completion, the attract-loop scene sequencing, `EnterAttract`, and the timed return from game over. Controls-scene tests cover both entry sets, reveal ticks, prompts and durations. Touch tests cover the swipe threshold and dominant-axis rule, repeated steering within one drag, single and two-finger tap classification with the landing position, tap cancellation by a swipe or a third finger, and the pause zone. Bonus-strip tests cover current-first ordering, duplicated symbols, the seven-icon limit, insertion and shifting on advancement, preservation after death, and reset on a new match. Bonus-fruit tests use seeded generators to cover the 70/170 triggers, the 540–600 tick range and its randomness, expiry, the half-cell overlap rule, level-dependent scoring, the popup duration, the one-tick pause, and removal on life loss, level clear, and advancement. Pac-Man and ghost tests cover the movement, targeting, mode schedule, fright, red-zone, tunnel, pass-through, capture, eyes, Elroy and ghost-house rules listed in the design dossier's §8 checklist. The dossier is read only by tests, not by the runtime. Simulation tests can run without a display or Ebitengine initialization by naming the non-rendering files (`game.go`, `sceneplay.go`, `sceneattract.go`, `scenecontrols.go`, `spritepacman.go` and `audio.go` import Ebitengine and are excluded):
 

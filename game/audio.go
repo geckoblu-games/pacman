@@ -4,7 +4,7 @@ import (
 	"bytes"
 	"sync"
 
-	"pacman/assets"
+	"pacman-arcade/assets"
 
 	"github.com/hajimehoshi/ebiten/v2/audio"
 )

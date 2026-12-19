@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Pac-Man
+Comment=A recreation of the arcade game Pac-Man
+Exec=/usr/games/pacman-arcade
+Icon=pacman-arcade
+Terminal=false
+Categories=Game;ArcadeGame;

@@ -1,4 +1,4 @@
-// Command pacman configures the window and starts the game.
+// Command pacman-arcade configures the window and starts the game.
 // It builds for the desktop and, with GOOS=js GOARCH=wasm, for the browser,
 // where the window calls are no-ops and the high score is not persisted.
 package main
@@ -7,9 +7,9 @@ import (
 	"log"
 	"math"
 
-	"pacman/assets"
-	"pacman/game"
-	"pacman/highscore"
+	"pacman-arcade/assets"
+	"pacman-arcade/game"
+	"pacman-arcade/highscore"
 
 	"github.com/hajimehoshi/ebiten/v2"
 )

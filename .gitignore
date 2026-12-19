@@ -2,4 +2,13 @@ __debug*
 .~lock.*
 pacman
 pacman.exe
+pacman-arcade
+pacman-arcade.exe
 dist/
+/debian/.debhelper/
+/debian/build/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/pacman-arcade/
+/debian/*.debhelper
+/debian/*.substvars

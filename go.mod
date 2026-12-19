@@ -1,4 +1,4 @@
-module pacman
+module pacman-arcade
 
 go 1.27.4
 

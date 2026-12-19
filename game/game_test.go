@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"testing"
 
-	"pacman/highscore"
+	"pacman-arcade/highscore"
 
 	"github.com/hajimehoshi/ebiten/v2"
 )

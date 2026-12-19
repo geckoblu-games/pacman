@@ -6,7 +6,7 @@ import (
 	"image/color"
 	"strconv"
 
-	"pacman/assets"
+	"pacman-arcade/assets"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/inpututil"
